@@ -2,10 +2,10 @@
 
 ## Overview
 
-Blueprint adalah full-stack application yang terdiri dari:
-- **Frontend**: React + TypeScript dengan React Flow visual editor
-- **Backend**: Go API server dengan code generation engine
-- **Database**: MongoDB untuk menyimpan projects dan handler flows
+Blueprint is a full-stack application consisting of:
+- **Frontend**: React + TypeScript with React Flow visual editor
+- **Backend**: Go API server with code generation engine
+- **Database**: MongoDB for storing projects and handler flows
 
 ## Directory Structure
 

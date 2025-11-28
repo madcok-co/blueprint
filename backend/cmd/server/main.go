@@ -129,20 +129,26 @@ func main() {
 			// Project routes
 			projects := protected.Group("/projects")
 			{
+				// Public project routes (list and create don't need ownership check)
 				projects.GET("", projectHandler.List)
 				projects.POST("", projectHandler.Create)
 				projects.GET("/:id", projectHandler.Get)
-				projects.PUT("/:id", projectHandler.Update)
-				projects.DELETE("/:id", projectHandler.Delete)
-				projects.POST("/:id/generate", projectHandler.Generate)
-				projects.GET("/:id/openapi", openAPIHandler.GenerateOpenAPI)
 
-				// Handler flow routes
-				projects.GET("/:projectId/handlers", handlerFlowHandler.List)
-				projects.POST("/:projectId/handlers", handlerFlowHandler.Create)
-				projects.GET("/:projectId/handlers/:handlerId", handlerFlowHandler.Get)
-				projects.PUT("/:projectId/handlers/:handlerId", handlerFlowHandler.Update)
-				projects.DELETE("/:projectId/handlers/:handlerId", handlerFlowHandler.Delete)
+				// Create ownership middleware instance
+				ownershipCheck := middleware.RequireProjectOwnership(projectService)
+
+				// Protected project routes (require ownership verification)
+				projects.PUT("/:id", ownershipCheck, projectHandler.Update)
+				projects.DELETE("/:id", ownershipCheck, projectHandler.Delete)
+				projects.POST("/:id/generate", ownershipCheck, projectHandler.Generate)
+				projects.GET("/:id/openapi", ownershipCheck, openAPIHandler.GenerateOpenAPI)
+
+				// Handler flow routes (all require project ownership)
+				projects.GET("/:projectId/handlers", ownershipCheck, handlerFlowHandler.List)
+				projects.POST("/:projectId/handlers", ownershipCheck, handlerFlowHandler.Create)
+				projects.GET("/:projectId/handlers/:handlerId", ownershipCheck, handlerFlowHandler.Get)
+				projects.PUT("/:projectId/handlers/:handlerId", ownershipCheck, handlerFlowHandler.Update)
+				projects.DELETE("/:projectId/handlers/:handlerId", ownershipCheck, handlerFlowHandler.Delete)
 			}
 		}
 	}

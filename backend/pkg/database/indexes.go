@@ -62,6 +62,21 @@ func (db *MongoDB) CreateIndexes(ctx context.Context) error {
 			},
 			Options: options.Index().SetName("updated_at_-1"),
 		},
+		// Index for user_id to optimize ownership queries
+		{
+			Keys: bson.D{
+				{Key: "user_id", Value: 1},
+			},
+			Options: options.Index().SetName("user_id_1"),
+		},
+		// Compound index for user queries sorted by date
+		{
+			Keys: bson.D{
+				{Key: "user_id", Value: 1},
+				{Key: "created_at", Value: -1},
+			},
+			Options: options.Index().SetName("user_created_compound"),
+		},
 	}
 
 	if _, err = projectsCollection.Indexes().CreateMany(ctx, projectIndexes); err != nil {

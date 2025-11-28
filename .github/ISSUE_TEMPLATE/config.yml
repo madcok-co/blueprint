@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & Discussions
+    url: https://github.com/madcok-co/blueprint/discussions
+    about: Ask questions and discuss ideas with the community
+  - name: Security Issue
+    url: https://github.com/madcok-co/blueprint/security/advisories/new
+    about: Report security vulnerabilities privately

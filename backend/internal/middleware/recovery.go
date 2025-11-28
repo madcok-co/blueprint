@@ -3,6 +3,7 @@ package middleware
 import (
 	"fmt"
 	"runtime/debug"
+	"time"
 
 	"github.com/blueprint/backend/pkg/logger"
 	"github.com/blueprint/backend/pkg/response"
@@ -60,7 +61,7 @@ func RequestID() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		requestID := c.GetHeader("X-Request-ID")
 		if requestID == "" {
-			requestID = fmt.Sprintf("%d", gin.ContextKey)
+			requestID = fmt.Sprintf("%d", time.Now().UnixNano())
 		}
 		c.Set("RequestID", requestID)
 		c.Header("X-Request-ID", requestID)
